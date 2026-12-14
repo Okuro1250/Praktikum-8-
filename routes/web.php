@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('app');
-});
+})->name('dashboard');
 
 // Routes kategori
 Route::get('categories', [CategoryController::class, 'index'])->name('categories.index');
