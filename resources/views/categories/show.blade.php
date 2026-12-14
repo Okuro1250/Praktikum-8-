@@ -1,22 +1,21 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Kategori</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <div class="container mt-5">
-        <h1>Detail Kategori</h1>
+@extends('layouts.app')
 
-        <dl class="row">
-            <dt class="col-sm-3">Nama Kategori</dt>
-            <dd class="col-sm-9">{{ $category->name }}</dd>
-        </dl>
+@section('title', 'Detail Kategori')
 
-        <a href="{{ route('categories.edit', $category->id) }}" class="btn btn-warning">Edit</a>
-        <a href="{{ route('categories.index') }}" class="btn btn-secondary">Kembali</a>
+@section('content')
+    <div class="mx-auto max-w-xl">
+        <h1 class="mb-6 text-2xl font-semibold text-slate-950">Detail Kategori</h1>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-6">
+            <dl>
+                <dt class="text-sm text-slate-500">Nama Kategori</dt>
+                <dd class="mt-1 font-medium text-slate-900">{{ $category->name }}</dd>
+            </dl>
+
+            <div class="mt-6 flex items-center gap-3">
+                <a href="{{ route('categories.edit', $category->id) }}" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Edit</a>
+                <a href="{{ route('categories.index') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Kembali</a>
+            </div>
+        </div>
     </div>
-</body>
-</html>
+@endsection

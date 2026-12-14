@@ -30,6 +30,11 @@ class ProductTest extends TestCase
     {
         $category = Category::create(['name' => 'Elektronik']);
 
+        $this->get(route('products.create'))
+            ->assertOk()
+            ->assertSee('Nama Produk')
+            ->assertSee('Kategori');
+
         $this->post(route('products.store'), [
             'name' => 'Mouse',
             'description' => 'Mouse wireless',
@@ -43,6 +48,11 @@ class ProductTest extends TestCase
         $this->get(route('products.show', $product->id))
             ->assertOk()
             ->assertSee('Mouse');
+
+        $this->get(route('products.edit', $product->id))
+            ->assertOk()
+            ->assertSee('Mouse')
+            ->assertSee('Elektronik');
 
         $this->put(route('products.update', $product->id), [
             'name' => 'Mouse Baru',

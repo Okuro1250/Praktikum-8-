@@ -1,64 +1,48 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Kategori</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <div class="container mt-5">
-        <h1>Daftar Kategori</h1>
+@extends('layouts.app')
 
-        <!-- PERBAIKAN 1: Menampilkan pesan sukses dari Controller (Session Flash) -->
-        @if (session('success'))
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                {{ session('success') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        @endif
+@section('title', 'Daftar Kategori')
 
-        <!-- PERBAIKAN 2: Mengubah href "#" menjadi route yang benar -->
-        <a href="{{ route('categories.create') }}" class="btn btn-primary mb-3">Tambah Kategori</a>
+@section('content')
+    <div class="mb-6 flex items-center justify-between gap-4">
+        <h1 class="text-2xl font-semibold text-slate-950">Daftar Kategori</h1>
+        <a href="{{ route('categories.create') }}" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+            Tambah Kategori
+        </a>
+    </div>
 
-        <table class="table table-bordered">
-            <thead class="table-dark">
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="w-full text-left text-sm">
+            <thead class="border-b border-slate-200 bg-slate-50 text-slate-600">
                 <tr>
-                    <th>#</th>
-                    <th>Nama Kategori</th>
-                    <th>Aksi</th>
+                    <th class="px-5 py-3 font-medium">#</th>
+                    <th class="px-5 py-3 font-medium">Nama Kategori</th>
+                    <th class="px-5 py-3 font-medium">Aksi</th>
                 </tr>
             </thead>
-            <tbody>
-                <!-- Loop Data Kategori -->
+            <tbody class="divide-y divide-slate-100">
                 @forelse ($categories as $category)
                     <tr>
-                        <td>{{ $loop->iteration }}</td>
-                        <td>{{ $category->name }}</td>
-                        <td>
-                            <a href="{{ route('categories.show', $category->id) }}" class="btn btn-info btn-sm">Detail</a>
-                            <a href="{{ route('categories.edit', $category->id) }}" class="btn btn-warning btn-sm">Edit</a>
-
-                            <!-- PERBAIKAN 3: Menambahkan konfirmasi sebelum menghapus data -->
-                            <form action="{{ route('categories.destroy', $category->id) }}" method="POST"
-                                style="display: inline-block;"
-                                onsubmit="return confirm('Yakin ingin menghapus kategori ini?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
-                            </form>
+                        <td class="px-5 py-4">{{ $loop->iteration }}</td>
+                        <td class="px-5 py-4 font-medium text-slate-900">{{ $category->name }}</td>
+                        <td class="px-5 py-4">
+                            <div class="flex items-center gap-3">
+                                <a href="{{ route('categories.show', $category->id) }}" class="text-slate-600 hover:text-slate-950">Detail</a>
+                                <a href="{{ route('categories.edit', $category->id) }}" class="text-blue-600 hover:text-blue-800">Edit</a>
+                                <form action="{{ route('categories.destroy', $category->id) }}" method="POST"
+                                    onsubmit="return confirm('Yakin ingin menghapus kategori ini?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-red-600 hover:text-red-800">Hapus</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="3" class="text-center">Data kategori tidak tersedia.</td>
+                        <td colspan="3" class="px-5 py-8 text-center text-slate-500">Data kategori tidak tersedia.</td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
     </div>
-
-    <!-- Tambahan Script Bootstrap agar tombol close (X) pada alert berfungsi -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+@endsection

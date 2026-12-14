@@ -1,37 +1,33 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Kategori</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <div class="container mt-5">
-        <h1>Edit Kategori</h1>
+@extends('layouts.app')
 
-        @if ($errors->any())
-            <div class="alert alert-danger">
-                <ul class="mb-0">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+@section('title', 'Edit Kategori')
 
-        <form action="{{ route('categories.update', $category->id) }}" method="POST">
+@section('content')
+    <div class="mx-auto max-w-xl">
+        <h1 class="mb-6 text-2xl font-semibold text-slate-950">Edit Kategori</h1>
+
+        <form action="{{ route('categories.update', $category->id) }}" method="POST"
+            class="space-y-5 rounded-xl border border-slate-200 bg-white p-6">
             @csrf
             @method('PUT')
 
-            <div class="mb-3">
-                <label for="name" class="form-label">Nama Kategori</label>
-                <input type="text" id="name" name="name" value="{{ old('name', $category->name) }}" class="form-control" required>
+            <div>
+                <label for="name" class="mb-2 block text-sm font-medium text-slate-700">Nama Kategori</label>
+                <input type="text" id="name" name="name" value="{{ old('name', $category->name) }}"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 @error('name') border-red-500 @enderror">
+                @error('name')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
             </div>
 
-            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-            <a href="{{ route('categories.index') }}" class="btn btn-secondary">Kembali</a>
+            <div class="flex items-center gap-3">
+                <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+                    Perbarui
+                </button>
+                <a href="{{ route('categories.index') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                    Batal
+                </a>
+            </div>
         </form>
     </div>
-</body>
-</html>
+@endsection

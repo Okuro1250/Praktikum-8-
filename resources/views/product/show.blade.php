@@ -1,31 +1,35 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Produk</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <div class="container mt-5">
-        <h1>Detail Produk</h1>
+@extends('layouts.app')
 
-        <dl class="row">
-            <dt class="col-sm-3">Nama</dt>
-            <dd class="col-sm-9">{{ $product->name }}</dd>
+@section('title', 'Detail Produk')
 
-            <dt class="col-sm-3">Deskripsi</dt>
-            <dd class="col-sm-9">{{ $product->description ?: '-' }}</dd>
+@section('content')
+    <div class="mx-auto max-w-xl">
+        <h1 class="mb-6 text-2xl font-semibold text-slate-950">Detail Produk</h1>
 
-            <dt class="col-sm-3">Harga</dt>
-            <dd class="col-sm-9">Rp {{ number_format($product->price, 0, ',', '.') }}</dd>
+        <div class="rounded-xl border border-slate-200 bg-white p-6">
+            <dl class="space-y-4">
+                <div>
+                    <dt class="text-sm text-slate-500">Nama</dt>
+                    <dd class="mt-1 font-medium text-slate-900">{{ $product->name }}</dd>
+                </div>
+                <div>
+                    <dt class="text-sm text-slate-500">Deskripsi</dt>
+                    <dd class="mt-1 text-slate-800">{{ $product->description ?: '-' }}</dd>
+                </div>
+                <div>
+                    <dt class="text-sm text-slate-500">Harga</dt>
+                    <dd class="mt-1 text-slate-800">Rp {{ number_format($product->price, 0, ',', '.') }}</dd>
+                </div>
+                <div>
+                    <dt class="text-sm text-slate-500">Kategori</dt>
+                    <dd class="mt-1 text-slate-800">{{ $product->category->name ?? '-' }}</dd>
+                </div>
+            </dl>
 
-            <dt class="col-sm-3">Kategori</dt>
-            <dd class="col-sm-9">{{ $product->category->name ?? '-' }}</dd>
-        </dl>
-
-        <a href="{{ route('products.edit', $product->id) }}" class="btn btn-warning">Edit</a>
-        <a href="{{ route('products.index') }}" class="btn btn-secondary">Kembali</a>
+            <div class="mt-6 flex items-center gap-3">
+                <a href="{{ route('products.edit', $product->id) }}" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Edit</a>
+                <a href="{{ route('products.index') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Kembali</a>
+            </div>
+        </div>
     </div>
-</body>
-</html>
+@endsection
