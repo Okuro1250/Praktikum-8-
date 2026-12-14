@@ -5,7 +5,7 @@
 @section('content')
     <div class="mb-6 flex items-center justify-between gap-4">
         <h1 class="text-2xl font-semibold text-slate-950">Daftar Produk</h1>
-        <a href="{{ route('products.create') }}" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+        <a href="{{ route('products.create') }}" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700" style="background-color: #6f42c1; border-radius: 12px;">
             Tambah Produk
         </a>
     </div>

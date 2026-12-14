@@ -27,7 +27,7 @@
             </dl>
 
             <div class="mt-6 flex items-center gap-3">
-                <a href="{{ route('products.edit', $product->id) }}" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Edit</a>
+                <a href="{{ route('products.edit', $product->id) }}" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-blue hover:bg-blue-700">Edit</a>
                 <a href="{{ route('products.index') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Kembali</a>
             </div>
         </div>
